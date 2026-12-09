@@ -1,0 +1,17 @@
+{
+  "name": "ai-task-planner",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Application web React + Express avec deux modules IA : générateur de user stories et découpage en tâches.",
+  "scripts": {
+    "setup": "npm install && npm --prefix backend install && npm --prefix frontend install && npx playwright install chromium",
+    "dev": "concurrently -n api,web -c blue,green \"npm --prefix backend start\" \"npm --prefix frontend run dev\"",
+    "test:api": "npm --prefix backend test",
+    "test:e2e": "playwright test",
+    "test": "npm run test:api && npm run test:e2e"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "concurrently": "^10.1.0"
+  }
+}
